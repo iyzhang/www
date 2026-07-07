@@ -17,40 +17,35 @@
 @string{hotcarbon = "Proceedings of the Workshop on Sustainable Computer Systems Design and Implementation (HotCarbon)"}
 @string{apsys = "ACM SIGOPS Asia-Pacific Workshop on Systems (APSys)"}
 @string{micro = "IEEE/ACM Symposium on Microarchitecture (MICRO)"}
+@string{sigcomm = "ACM Special Interest Group on Data Communication (SIGCOMM)"}
 
-
-
-
-@InProceedings{inho_autokernel_apsys,
-  author = { Inho Choi and Anand Bonde and Jing Liu and Joshua Fried and Irene Zhang and Jialin Li },
-  month =         10,
-  year =          2025,
-  booktitle = apsys,
-  title =         {ML-native Dataplane Operating Systems},
-   link = {/papers/autokernel-apsys25.pdf},
-  abstract = { Performance tuning has never been more critical in
-                  modern datacenters, where rapid advances in
-                  networking and I/O speeds expose potential
-                  bottlenecks in CPUs, memory, and operating
-                  systems. Yet, tuning remains notoriously complex,
-                  brittle, and opaque, especially at the
-                  microsecond-scale latencies demanded by modern
-                  dataplanes. We argue that there is a pressing need
-                  to unleash the power of machine learning in
-                  datacenter operating systems.  We propose ML-native
-                  Dataplane Operating Systems, a radical design for
-                  ML-based performance tuning. Our design embraces
-                  real-time, microsecond-scale ML-based adaptation as
-                  a foundational principle, treating ML not as a
-                  byproduct but as the backbone, to continuously
-                  optimize dataplane performance under dynamic
-                  workloads and operating conditions. Our preliminary
-                  experiments show that a traditional static dataplane
-                  OS incurs severe queuing delays (over milliseconds)
-                  under dynamic and parallel workloads, whereas our
-                  adaptive approach sustains microsecond-scale tail
-                  latencies by dynamically tuning OS parameters in
-                  response to runtime signals.}}
+@InProceedings{inho_capybara_sigcomm,
+  author = { Inho Choi and Nimish Wadekar and Guangda Sun and Raj Joshi and Joshua Fried and Omar S. Navarro Leija and Dan R. K. Ports and Irene Zhang and Jialin Li },
+  month =         8,
+  year =          2026,
+  booktitle = sigcomm,
+  title =         {Capybara: Dynamic Load Balancing with Microsecond-Scale TCP Migration},
+   link = {/papers/capybara-sigcomm26.pdf},
+  abstract = { Layer-4 load balancers are a popular solution to high
+                  tail latencies but perform poorly under
+                  unpredictable skewed workloads because they
+                  statically assign connections to servers. We present
+                  Capybara, a new load balancer architecture that
+                  enables dynamic rebalancing of established
+                  connections. Capybara divides load balancing
+                  responsibility into a fast L4 load balancer, a
+                  host-switch co-designed connection migration
+                  protocol, and a transport interface for
+                  application-level connection state
+                  migration. Capybara leverages two trends --
+                  programmable switches and kernel-bypass -- to
+                  efficiently implement connection migration without
+                  disruption, while maintaining transparency to
+                  clients. Under realistic workloads, Capybara
+                  achieves up to 149$\times$ lower tail latency and more
+                  than 2$\times$ higher throughput for scale-out services
+                  compared to state-of-the-art load balancing
+                  approaches.}}
 
 @InProceedings{katie_apiary_hotos,
   author = { Katie Lim and Matthew Giordano and Irene Zhang and Baris Kasikci and Thomas Anderson},
