@@ -1,0 +1,88 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{iyzhang-cv}[2024/01/01 Irene Zhang CV style]
+
+\RequirePackage[letterpaper,text={6.5in,9.5in},centering,nofoot]{geometry}
+\RequirePackage{microtype}
+
+\setlength{\tabcolsep}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parsep}{0pt}
+
+% Separation between header and body
+\newlength{\partgap}
+\setlength{\partgap}{.2in}
+
+% Additional separation between sections
+\newlength{\sectiongap}
+\setlength{\sectiongap}{1.2em}
+
+% Separation between entries
+\newlength{\entrygap}
+\setlength{\entrygap}{.6em}
+
+\newlength{\sectioncolwidth}
+\setlength{\sectioncolwidth}{.25\textwidth}
+\newlength{\colgap}
+\setlength{\colgap}{.5em}
+\newlength{\cvcontentwidth}
+\setlength{\cvcontentwidth}{\textwidth}
+\addtolength{\cvcontentwidth}{-\sectioncolwidth}
+\addtolength{\cvcontentwidth}{-\colgap}
+
+\pagestyle{empty}
+
+% From TeX by Topic
+\def\ifEqString#1#2{\def\testa{#1}\def\testb{#2}%
+  \ifx\testa\testb}
+
+\newenvironment{rpublist}{%
+  \begin{list}{}{%
+    \setlength{\topsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\itemsep}{\entrygap}%
+    \setlength{\leftmargin}{0pt}%
+    \setlength{\labelwidth}{0pt}%
+    \setlength{\labelsep}{0pt}%
+  }%
+}{%
+  \end{list}%
+}
+
+\newenvironment{rentry}[3][xxx]{
+  \begin{minipage}[t]{\linewidth}
+    \textbf{#2}\ifEqString{#1}{xxx}\relax\else, \textit{#1}\fi
+    \hspace{\stretch{1}} #3 \\
+  }{
+    \removelastskip
+  \end{minipage}
+  \\[\entrygap]
+}
+
+\newcommand{\rline}[2]{
+  \begin{minipage}[t]{\linewidth}
+    #1 \hspace{\stretch{1}} #2
+  \end{minipage} \\
+}
+
+% rsection: uses a list environment for reliable two-column alignment.
+\newenvironment{rsection}[1]{%
+  \def\rsectionlabel{#1}%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{\dimexpr\sectioncolwidth+\colgap\relax}%
+    \setlength{\labelwidth}{\sectioncolwidth}%
+    \setlength{\labelsep}{\colgap}%
+    \setlength{\topsep}{\sectiongap}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\itemsep}{0pt}%
+  }%
+  \item[{\parbox[t]{\sectioncolwidth}{\raggedright\textsc{\rsectionlabel}}}]\ignorespaces
+}{%
+  \end{list}%
+}
+
+\newenvironment{ritemize}{%
+  \begin{list}{$\cdot$}{\topsep 0pt \parskip 0pt \partopsep 0pt
+      \itemsep 0pt \parsep 0pt}%
+}{\end{list}}

@@ -1,81 +1,7 @@
 % -*- mode: latex; TeX-PDF-mode:t; -*-
 \documentclass[10pt,times]{report}
-\usepackage[letterpaper,text={6.5in,9.5in},centering,nofoot]{geometry}
-% use the showframe option in the above line to show the frame
-\usepackage{microtype}
 %\usepackage{MinionPro}
-\setlength{\tabcolsep}{0pt}
-\setlength{\parindent}{0pt}
-\setlength{\parsep}{0pt}
-
-
-% Separation between header and body
-\newlength{\partgap}
-\setlength{\partgap}{.2in}
-
-% Additional separation between sections
-\newlength{\sectiongap}
-\setlength{\sectiongap}{.6em}
-
-% Separation between entries
-\newlength{\entrygap}
-\setlength{\entrygap}{.25em}
-
-\newlength{\sectioncolwidth}
-\setlength{\sectioncolwidth}{1in}
-\newlength{\colgap}
-\setlength{\colgap}{.5em}
-\newlength{\stuffwidth}
-\setlength{\stuffwidth}{\textwidth}
-\addtolength{\stuffwidth}{-\colgap}
-\addtolength{\stuffwidth}{-\sectioncolwidth}
-\addtolength{\stuffwidth}{-.5em}  % minipage margins?
-
-\pagestyle{empty}
-
-
-% From TeX by Topic
-\def\ifEqString#1#2{\def\testa{#1}\def\testb{#2}%
-  \ifx\testa\testb}
-
-\newenvironment{rtable}{
-  \begin{minipage}{\textwidth}
-  }{
-  \end{minipage}
-}
-
-\newenvironment{rentry}[3][xxx]{
-  \begin{minipage}[t]{\hsize}
-    \textbf{#2}\ifEqString{#1}{xxx}\relax\else, \textit{#1}\fi
-    \hspace{\stretch{1}} #3 \\
-  }{
-    \removelastskip
-  \end{minipage}
-  \\[\entrygap]  % Useful for page squeezing
-}
-
-\newcommand{\rline}[2]{
-  \begin{minipage}[t]{\hsize}
-    #1 \hspace{\stretch{1}} #2
-  \end{minipage} \\
-}
-
-\newenvironment{rsection}[1]{
-  \begin{minipage}[t]{\sectioncolwidth}
-    \textsc{#1}
-  \end{minipage}
-  \hspace{\colgap}
-  \begin{minipage}[t]{\stuffwidth}
-  }{
-    \removelastskip
-  \end{minipage}
-  \\[\sectiongap]
-}
-
-\newenvironment{ritemize}{%
-  \begin{list}{$\cdot$}{\topsep 0pt \parskip 0pt \partopsep 0pt
-      \itemsep 0pt \parsep 0pt}%
-}{\end{list}}
+\usepackage{iyzhang-cv}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -95,7 +21,6 @@
 \vspace{\partgap}
 
 % Table
-\begin{rtable}
   \begin{rsection}{Education}
     \begin{rentry}{University of Washington}{Seattle, WA}
       \rline{Ph.D. in Computer Science and Engineering}{Sept 2017}
@@ -128,7 +53,28 @@
   \end{rsection}
   
   \begin{rsection}{Recent\\Research\\Highlights}
-    \begin{rentry}{Demikernel}{}
+\begin{rentry}{Capybara}{SIGCOMM 2026}
+  \textit{A microsecond-scale load balancer that uses TCP
+  migration to move established TCP connections between
+  servers.} Capybara uses a programmable switch to implement
+  transparent L4 load balancing and a user-space TCP stack to
+  encapsulate and move application-level state. Using this co-designed
+  architecture, Capybara achieves up to 149x lower tail latency and
+  more than 2x higher throughput for scale-out services compared to
+  state-of-the-art load balancing approaches.
+    \end{rentry}
+
+\begin{rentry}{Beehive}{MICRO 2024}
+  \textit{A flexible programmable NIC architecture designed to offload
+    complex network protocols.} The Beehive architecture uses a
+  network-on-a-chip with message passing between protocol modules to
+  dynamically scale up and add functionality to remove load from the
+  CPU. This flexibility enables the co-design of microsecond-scale
+  software network stacks and NIC offloads to minimize CPU usage and
+  lower tail latencies.
+ \end{rentry}
+
+    \begin{rentry}{Demikernel}{SOSP 2021}
       \textit{A new datapath OS and architecture for
       microsecond-scale datacenter systems and kernel-bypass
       devices.} Demikernel accommodates heterogenous kernel-bypass
@@ -140,407 +86,348 @@
       ported to Demikernel, microsecond datacenter systems can run
       across different devices with no code changes.
     \end{rentry}
-
-\begin{rentry}{Capybara}{}
-  \textit{A microsecond-scale load balancer that uses TCP
-  migration to move established TCP connections between
-  servers.} Capybara uses a programmable switch to implement
-  transparent L4 load balancing and a user-space TCP stack to
-  encapsulate and move application-level state. Using this co-designed
-  architecture, Capybara achieves up to 149x lower tail latency and
-  more than 2x higher throughput for scale-out services compared to
-  state-of-the-art load balancing approaches.
-    \end{rentry}
-    
-    \begin{rentry}{Cornflakes}{}
-      \textit{A memory-safe, zero-copy serialization library for
-        microsecond-scale applications.} Serialization requires data
-      movement -- achieved today using copies -- that is at odds with
-      kernel-bypass networking stacks that aim to eliminate copies
-      from the I/O path.  Network devices are better suited for data
-      movement than CPUs but existing scatter-gather APIs are poorly
-      designed for data serialization.  Cornflakes is a hybrid
-      serialization stack that uses NIC scatter-gather when it is
-      better and otherwise falls back to software copies.
-    \end{rentry}
-
-    \begin{rentry}{Treehouse}{}
-      \textit{A new software-centric approach to green datacenters.}
-      While existing research aims to reduce energy usage of
-      datacenter hardware, Treehouse argues that being energy-aware in
-      the design of datacenter software is equally important. To that
-      end, Treehouse aims to make energy and carbon visible to
-      application developers on a fine-grained basis, modify system
-      APIs to make informed trade offs between performance and carbon
-      emissions, and raise the level of application programming for
-      flexible use of more energy efficient means of compute and
-      storage.
-    \end{rentry}
   \end{rsection}    
-\end{rtable}
 
-\begin{rtable}
-  
   \begin{rsection}{Conference\\Publications}
-   I. Choi, N. Wadekar, G. Sun, R. Joshi, J. Fried, O. S. Navarro
-   Leija, D. Ports, I. Zhang, J. Li. \textit{Capybara: Dynamic Load
+  \begin{rpublist}
+    \item I. Choi, N. Wadekar, G. Sun, R. Joshi, J. Fried, O. S. Navarro
+   Leija, D. Ports, \textbf{I. Zhang}, J. Li. \textit{Capybara: Dynamic Load
      Balancing with Microsecond-scale TCP migration}. Proc of the ACM
-   Special Interest Group on Data Communication (SIGCOMM 2026). August
-   2026.  \\\vspace{-0.5em}
-    
-    K. Lim, M. Giordano, T. Stavrinos, \textbf{I. Zhang}, J. Nelson,
+   Special Interest Group on Data Communication (SIGCOMM). August
+   2026.
+
+    \item K. Lim, M. Giordano, T. Stavrinos, \textbf{I. Zhang}, J. Nelson,
     B. Kasikci, T. Anderson. \textit{Beehive: A Flexible
     Network Stack for Direct-Attached Accelerators.} Proc. of the IEEE/ACM Symposium
-    on Microarchitecture (MICRO). November 2024. \\\vspace{-0.5em}
-    
-    D. Raghavan, S. Ravi, G. Yuan, P. Thaker, S. Srivastava,
+    on Microarchitecture (MICRO). November 2024.
+
+    \item D. Raghavan, S. Ravi, G. Yuan, P. Thaker, S. Srivastava,
     M. Murray, P. H. Penna, A. Ousterhout, P. Levis, M. Zaharia, and
     \textbf{I. Zhang}.  \textit{Cornflakes: Zero-copy Serialization
       for Microsecond-scale Networking.}  Proc. of the ACM Symposium
     on Operating Systems Principles (SOSP). October
-    2023. \textbf{Distinguished Artifact Award} \\\vspace{-0.5em}
+    2023. \textbf{Distinguished Artifact Award}
 
-    \textbf{I. Zhang}, A. Raybuck, P. Patel, K. Olynyk, J. Nelson,
+    \item \textbf{I. Zhang}, A. Raybuck, P. Patel, K. Olynyk, J. Nelson,
     O. S. Navarro Leija, A. Martinez, J. Liu, A. Kornfeld Simpson,
     S. Jayakar, P. H.  Penna, M. Demoulin, P. Choudhury, and
     A. Badam. \textit{The Demikernel Datapath OS Architecture for
       Microsecond-scale Datacenter Systems.  } Proc. of the ACM
     Symposium on Operating Systems Principles (SOSP). October
-    2021. \\\vspace{-0.5em}
+    2021.
 
-    S. Dharanipragada, S. Joyner, M. Burke, A.  Szekeres, J. Nelson,
+    \item S. Dharanipragada, S. Joyner, M. Burke, A.  Szekeres, J. Nelson,
     \textbf{I. Zhang}, and D. R. K. Ports. \textit{PRISM: Rethinking
       the RDMA Interface for Distributed Systems.}  Proc. of the
     ACM Symposium on Operating Systems Principles (SOSP). October
-    2021. \\\vspace{-0.5em}
+    2021.
 
-    M. Demoulin, J. Fried, I. Pedisich, M. Kogias, B. T. Loo,
+    \item M. Demoulin, J. Fried, I. Pedisich, M. Kogias, B. T. Loo,
     L. T. X. Phan, and \textbf{I. Zhang}. \textit{When Idling is
       Ideal: Optimizing Tail-Latency for Highly-Dispersed Datacenter
       Workloads with Persephone.  } Proc. of the ACM Symposium
     on Operating Systems Principles (SOSP). October
-    2021. \\\vspace{-0.5em}
+    2021.
 
-    R. Cheng, W. Scott, E. Masserova, \textbf{I. Zhang}, V. Goyal,
+    \item R. Cheng, W. Scott, E. Masserova, \textbf{I. Zhang}, V. Goyal,
     T. Anderson, A. Krishnamurthy, and B. Parno. \textit{Talek:
       Private Group Messaging with Hidden Access Patterns.} Annual
     Computer Security Applications Conference (ACSAC). December
-    2020. \\\vspace{-0.5em}
+    2020.
 
-    W. Zhang, S. Shenker, and \textbf{I. Zhang}.  \textit{Persistent
+    \item W. Zhang, S. Shenker, and \textbf{I. Zhang}.  \textit{Persistent
       State Machines for Recoverable In-memory Storage Systems with
       NVRam.}  Proc. of the USENIX Symposium on Operating
     Systems Design and Implementation (OSDI). November
-    2020. \\\vspace{-0.5em}
-    
-    N. Lebeck, A. Krishnamurthy, H. M. Levy, and
+    2020.
+
+    \item N. Lebeck, A. Krishnamurthy, H. M. Levy, and
     \textbf{I. Zhang}. \textit{End the Senseless Killing: Improving
       Memory Management for Mobile Operating Systems.}  Proc. of
     the USENIX Annual Technical Conference (ATC). July
-    2020. \\\vspace{-0.5em}
+    2020.
 
-    H. Li, M. Hao, S. Novakovic, V. Gogte, S. Govindan,
+    \item H. Li, M. Hao, S. Novakovic, V. Gogte, S. Govindan,
     D. R. K. Ports, \textbf{I. Zhang}, R. Bianchini, H. S. Gunawi, and
     A. Badam. \textit{ Efficient and Portable Virtual NVMe Storage on
       ARM SoCs.}  Proc. of the International Conference on
     Architectural Support for Programming Languages and Operating
-    Systems (ASPLOS). March 2020.\\\vspace{-0.5em}
-    
-    J. Goldstein, A. Abdelhamid, M. Barnett, S. Burckhardt,
+    Systems (ASPLOS). March 2020.
+
+    \item J. Goldstein, A. Abdelhamid, M. Barnett, S. Burckhardt,
     B. Chandramouli, D. Gehring, N. Lebeck, C.  Meiklejohn,
     U. F. Minhas, R. Newton, R. Peshawaria, T.  Zaccai, and
     \textbf{I. Zhang}.  \textit{ A.M.B.R.O.S.I.A: Providing Performant
-      Virtual Resiliency for Distributed Applications.} Proc. of
-    the International Conference on Very Large Data Bases (VLDB).
-    December 2019. \\\vspace{-0.5em}
+      Virtual Resiliency for Distributed Applications.} Proc. of the
+    International Conference on Very Large Data Bases (VLDB).
+    December 2019.
 
-    \textbf{I. Zhang}, N. Lebeck, P. Fonseca, B. Holt, R. Cheng,
+    \item \textbf{I. Zhang}, N. Lebeck, P. Fonseca, B. Holt, R. Cheng,
     A. Norberg, A. Krishnamurthy, H.  M. Levy. \textit{Automating Data
-      Management for Wide-area, Reactive Applications.}  In
-    Proc. of the USENIX Symposium on Operating Systems Design
-    and Implementation (OSDI). November 2016.\\\vspace{-0.5em}
+      Management for Wide-area, Reactive Applications.}  In Proc. of
+    the USENIX Symposium on Operating Systems Design and
+    Implementation (OSDI). November 2016.
 
-    B. Holt, J. Bornholt, \textbf{I. Zhang}, D. R. K. Ports, M.
-    Oskin, L. Ceze. \textit{Disciplined Inconsistency.}  In
-    Proc. of the ACM Symposium on Cloud Computing (SoCC).
-    October 2016.\\\vspace{-0.5em}
+    \item B. Holt, J. Bornholt, \textbf{I. Zhang}, D. R. K. Ports, M.
+    Oskin, L. Ceze. \textit{Disciplined Inconsistency.}  In Proc. of
+    the ACM Symposium on Cloud Computing (SoCC).  October
+    2016.
 
-        \textbf{I. Zhang}, N. K. Sharma, A. Szekeres, D. R. K. Ports,
+    \item \textbf{I. Zhang}, N. K. Sharma, A. Szekeres, D. R. K. Ports,
     A. Krishnamurthy. \textit{Building Consistent Transactions with
-      Inconsistent Replication.}.  In Proc. of the ACM Symposium
-    on Operating Systems Principles (SOSP).  October
-    2015.
+      Inconsistent Replication.}.  In Proc. of the ACM Symposium on
+    Operating Systems Principles (SOSP).  October 2015.
 
-    \end{rsection}  
-\end{rtable}
-
-\begin{rtable}
-  \begin{rsection} {}
-\textbf{I. Zhang}, A. Szekeres, D. Van Aken, I. Ackerman,
+    \item \textbf{I. Zhang}, A. Szekeres, D. Van Aken, I. Ackerman,
     S. D. Gribble, A. Krishnamurthy, H. M. Levy. \textit{Customizable
       and Extensible Deployment for Mobile/Cloud Applications.}  In
-    Proc. of the USENIX Symposium on Operating Systems Design
-    and
-    Implementation (OSDI).  October 2014. \\\vspace{-0.5em}
-  
-     S. Peter, J. Li, \textbf{I. Zhang}, D. R. K. Ports, D.  Woos,
+    Proc. of the USENIX Symposium on Operating Systems Design and
+    Implementation (OSDI).  October 2014.
+
+    \item S. Peter, J. Li, \textbf{I. Zhang}, D. R. K. Ports, D.  Woos,
     A. Krishnamurthy, T. Anderson, T. Roscoe.  \textit{Arrakis: The
       Operating System is the Control Plane.}  In Proc. of the USENIX
     Symposium on Operating Systems Design and Implementation (OSDI).
-    October 2014.  \\\vspace{-0.5em}
+    October 2014.  \textbf{Best Paper Award.}
 
-    \textbf{I. Zhang}, T. Denniston, Y. Baskakov, A. Garthwaite.
+    \item \textbf{I. Zhang}, T. Denniston, Y. Baskakov, A. Garthwaite.
     \textit{Optimizing VM Checkpointing for Restore Performance in
       VMware ESXi.}  In Proc. of the USENIX Annual Technical
-    Conference (USENIX ATC).  June 2013. \\\vspace{-0.5em}
+    Conference (USENIX ATC).  June 2013.
 
-    \textbf{I. Zhang}, A. Garthwaite, Y. Baskakov,
+    \item \textbf{I. Zhang}, A. Garthwaite, Y. Baskakov,
     K. C. Barr. \textit{Fast Restore of Checkpointed Memory Using
       Working Set Estimation.}  In Proc. of the ACM Conference
     on Virtual Execution Environments (VEE).  March
-    2011.\\\vspace{-0.5em}
+    2011.
 
-    D. R. K. Ports, A. Clements, \textbf{I. Zhang}, S. Madden,
+    \item D. R. K. Ports, A. Clements, \textbf{I. Zhang}, S. Madden,
     B. Liskov. \textit{Transactional Consistency and Automatic
       Management in an Application Data Cache.}  In Proc. of the
     USENIX Symposium on Operating Systems Design and Implementation
-    (OSDI). October 2010.\\\vspace{-0.5em}
+    (OSDI). October 2010.
 
-    J. Stribling, Y. Sovran, \textbf{I. Zhang}, X. Pretzer, J. Li,
+    \item J. Stribling, Y. Sovran, \textbf{I. Zhang}, X. Pretzer, J. Li,
     M. F. Kaashoek, R. Morris. \textit{Flexible, Wide-Area Storage for
       Distributed Systems with WheelFS.}  In Proc. of the USENIX
     Symposium on Networked Systems Design and
     Implementation (NSDI).  April 2009.
+  \end{rpublist}
   \end{rsection}
   
   \begin{rsection}{Journal\\Publications}
-    \textbf{I. Zhang}, N. K. Sharma, A. Szekeres, A. Krishnamurthy,
+  \begin{rpublist}
+    \item \textbf{I. Zhang}, N. K. Sharma, A. Szekeres, A. Krishnamurthy,
     D. R. K. Ports. \textit{Building Consistent Transactions with
       Inconsistent Replication.}.  ACM Transactions on Computer
-    Systems (TOCS). December 2018. \\\vspace{-0.5em}
+    Systems (TOCS). December 2018.
 
-    \textbf{I. Zhang}, F. Adib, P. Bailis. \textit{Research for
+    \item \textbf{I. Zhang}, F. Adib, P. Bailis. \textit{Research for
       Practice: Distributed Transactions and Networks as Physical
-      Sensors}. ACM Queue. October 2016.\\\vspace{-0.5em}
+      Sensors}. ACM Queue. October 2016.
 
-    \textbf{I. Zhang}, N. K. Sharma, A. Szekeres,
+    \item \textbf{I. Zhang}, N. K. Sharma, A. Szekeres,
     D. R. K. Ports, A. Krishnamurthy. \textit{When Is Operation
       Ordering Required in Replicated Transactional Storage?}.  IEEE
-    Data Engineering Bulletin. March 2016.\\\vspace{-0.5em}
+    Data Engineering Bulletin. March 2016.
 
-    S. Peter, J. Li, \textbf{I. Zhang}, D. R. K. Ports, D. Woos,
+    \item S. Peter, J. Li, \textbf{I. Zhang}, D. R. K. Ports, D. Woos,
     A. Krishnamurthy, T. Anderson, T. Roscoe.  \textit{Arrakis: The
       Operating System is the Control Plane.}  ACM Transactions on
     Computer Systems (TOCS). November 2015.
+  \end{rpublist}
   \end{rsection}
   
   \begin{rsection}{Workshop\\Publications}
-    I. Choi, A. Bonde, J. Liu, J. Fried, \textbf{I. Zhang},
+  \begin{rpublist}
+    \item I. Choi, A. Bonde, J. Liu, J. Fried, \textbf{I. Zhang},
     J. Li. \textit{ML-native Dataplane Operating Systems.} Proc. of
     ACM SIGOPS Asia-Pacific Workshop on Systems (APSys). October
-    2025. \\\vspace{-0.5em}
+    2025.
 
-    K. Lim, M. Giordano, I. Zhang, B. Kasikci, T. Anderson. (2025,
+    \item K. Lim, M. Giordano, I. Zhang, B. Kasikci, T. Anderson. (2025,
     May). Apiary: An OS for the Modern FPGA. Proceedings of the
     Workshop on Hot Topics in Operating Systems (HotOS). May
-    2025.\\\vspace{-0.5em}
+    2025.
 
-    I. Choi, N. Wadekar, R. Joshi, J. Fried, D. R. K. Ports,
+    \item I. Choi, N. Wadekar, R. Joshi, J. Fried, D. R. K. Ports,
     \textbf{I. Zhang}, and J. Li. \textit{Capybara: Microsecond-Scale
       Live TCP Migration.}  Proc. of ACM SIGOPS Asia-Pacific Workshop on
-    Systems (APSys). August 2023.\\\vspace{-0.5em}
+    Systems (APSys). August 2023.
 
-    T. Anderson, A. Belay, M. Chowdhury, A. Cidon, and \textbf{I. Zhang}.
+    \item T. Anderson, A. Belay, M. Chowdhury, A. Cidon, and \textbf{I. Zhang}.
     \textit{    Treehouse: A Case For Carbon-Aware Datacenter Software.}
    Proc. of the Workshop on Sustainable Computer Systems Design and
-   Implementation (HotCarbon). July 2022..\\\vspace{-0.5em}
+   Implementation (HotCarbon). July 2022..
 
-    D. Raghavan, P. Levis, M. Zaharia, and
+    \item D. Raghavan, P. Levis, M. Zaharia, and
     \textbf{I. Zhang}. \textit{Breakfast of Champions: Towards
       Zero-Copy Serialization with NIC Scatter-Gather.}  Proc.
     of the Workshop on Hot Topics in Operating Systems (HotOS). June
-    2021.\\\vspace{-0.5em}
+    2021.
 
-    A. Ousterhout, A. Belay, and \textbf{I. Zhang}. \textit{Just In
+    \item A. Ousterhout, A. Belay, and \textbf{I. Zhang}. \textit{Just In
       Time Delivery: Leveraging Operating Systems Knowledge for Better
-      Datacenter Congestion Control.  } Proc. of the Workshop on
-    Hot Topics in Cloud Computing (HotCloud). Renton, WA. July
+      Datacenter Congestion Control.  } Proc. of the Workshop on Hot
+    Topics in Cloud Computing (HotCloud). Renton, WA. July
     2019.
-  \end{rsection}
 
-\end{rtable}
-
-\begin{rtable}
-  \begin{rsection}{}
-    
-    \textbf{I. Zhang}, J. Liu, A. Austin, M.  L. Roberts, and
+    \item \textbf{I. Zhang}, J. Liu, A. Austin, M.  L. Roberts, and
     A. Badam.  \textit{I'm Not Dead Yet! The Role of the Operating
-      System in a Kernel-Bypass Era. } Proc. of the Workshop on
-    Hot Topics in Operating Systems (HotOS). Bertinoro, Italy. May
-    2019.
-    \\\vspace{-0.5em}
-    
-    A. Szekeres and \textbf{I. Zhang}. \textit{Making Consistency More
-      Consistent: A Unified Model for Coherence, Consistency and
-      Isolation}. In Proc. of the Workshop on Principles and
-    Practice of Consistency for Distributed Data (PaPoC). Porto,
-    Portugal. April 2018. \\\vspace{-0.5em}
+      System in a Kernel-Bypass Era. } Proc. of the Workshop on Hot
+    Topics in Operating Systems (HotOS). Bertinoro, Italy. May 2019.
 
-    B. Holt, \textbf{I. Zhang}, D. R. K. Ports, M. Oskin and L. Ceze.
+    \item A. Szekeres and \textbf{I. Zhang}. \textit{Making Consistency More
+      Consistent: A Unified Model for Coherence, Consistency and
+      Isolation}. In Proc. of the Workshop on Principles and Practice
+    of Consistency for Distributed Data (PaPoC). Porto,
+    Portugal. April 2018.
+
+    \item B. Holt, \textbf{I. Zhang}, D. R. K. Ports, M. Oskin and L. Ceze.
     \textit{Claret: Using Data Types for Highly Concurrent Distributed
       Transactions.} In Proc. of the Workshop on Principles and
     Practice of Consistency for Distributed Data (PaPoC).  Bordeaux,
-    France. April 2015.\\\vspace{-0.5em}
+    France. April 2015.
 
-    S. Peter, J. Li, D. Woos, \textbf{I. Zhang}, D. R. K. Ports,
+    \item S. Peter, J. Li, D. Woos, \textbf{I. Zhang}, D. R. K. Ports,
     T. Anderson, A. Krishnamurthy, M. Zbikowski. \textit{Towards
       High-Performance Application-Level Storage Management.} In
     Proc. of the USENIX Workshop on Hot Topics in Storage and
     File Systems (HotStorage). Philadelphia, PA. June
     2014.
+  \end{rpublist}
    \end{rsection}
 
-  %% \begin{rsection}{Fellowships\\\& Awards}
-  %%   % \begin{rentry}{SOSP Distinguished Artifact Award}{2023}
-  %%   %  \vspace{-0.8em}
-  %%   % \end{rentry}
-  %%   \begin{rentry}{ACM SIGOPS Dennis Ritchie Doctoral Dissertation Award}{2018}
-  %%     \vspace{-0.8em}
-  %%   \end{rentry} 
-  %%   \begin{rentry}{UW CSE William Chan Memorial Dissertation Award}{2018}
-  %%     \vspace{-0.8em}
-  %%   \end{rentry} 
-  %%   \begin{rentry}{Rising Stars Workshop}{2016}
-  %%     \vspace{-0.8em}
-  %%   \end{rentry} 
-  %%   \begin{rentry}{NCWIT Collegiate Award, Runner-up}{2016}
-  %%    \vspace{-0.8em}
-  %%   \end{rentry} 
-  %%   \begin{rentry}{Microsoft Research PhD Fellowship}{2015}
-  %%     \vspace{-0.8em}
-  %%   \end{rentry} 
-  %%   \begin{rentry}{Google Anita Borg Memorial Fellowship}{2015}
-  %%     \vspace{-0.8em}
-  %%   \end{rentry}
-  %%   \begin{rentry}{Bob Bandes Teaching Award, Honorable Mention}{2015}
-  %%     \vspace{-0.8em}
-  %%   \end{rentry} 
-  %%   % \begin{rentry}{OSDI Best Paper Award}{2014}
-  %%   %  \vspace{-0.8em}
-  %%   % \end{rentry}
-  %%   \begin{rentry}{National Science Foundation Fellowship}{2013}
-  %%     \vspace{-0.8em}
-  %%   \end{rentry}
-  %%   \begin{rentry}{ARCS Foundation Fellowship}{2012}
-  %%      \vspace{-0.8em}
-  %%   \end{rentry}
-  %%   \begin{rentry}{Jeff Dean and Heidi Hopper Endowed Regental Fellowship}{2012}
-  %%      \vspace{-0.8em}
-  %%   \end{rentry}
-  %%   \begin{rentry}{CRA Outstanding Undergraduate Award, Honorable
-  %%     Mention}{2008}
-  %%   \vspace{-0.8em}
-  %%   \end{rentry}
-    % \begin{rentry}{UW CSE Industrial Affiliates Madrona Prize Runner-Up}{2015}
-    %  \vspace{-0.8em}
-    % \end{rentry} 
-    % \begin{rentry}{UW CSE Industrial Affiliates Madrona Prize}{2014}
-    %    \vspace{-0.8em}
-    % \end{rentry}
-    % \begin{rentry}{National Science Board Annual Meeting Student
-    %     Panel}{2013}
-    %   \vspace{-0.8em}
-    % \end{rentry}
-    % \begin{rentry}{VMware Academic Program Top Intern Project}{2008}
-    %    \vspace{-0.8em}
-    % \end{rentry}
-    % \begin{rentry}{Northern Telecom/BNR Award for Best Undergrad. Lab
-    %     Project}{2006}
-    %   \vspace{-0.8em}
-    % \end{rentry}
-  %\end{rsection}
-  \begin{rsection}{Service}
+  \begin{rsection}{Fellowships\\\& Awards}
+    \begin{rentry}{ACM SIGOPS Dennis Ritchie Doctoral Dissertation Award}{2018}
+      \vspace{-0.5em}
+    \end{rentry} 
+    \begin{rentry}{UW CSE William Chan Memorial Dissertation Award}{2018}
+      \vspace{-0.5em}
+    \end{rentry} 
+    \begin{rentry}{Rising Stars Workshop}{2016}
+      \vspace{-0.5em}
+    \end{rentry} 
+    \begin{rentry}{NCWIT Collegiate Award, Runner-up}{2016}
+     \vspace{-0.5em}
+    \end{rentry} 
+    \begin{rentry}{Microsoft Research PhD Fellowship}{2015}
+      \vspace{-0.5em}
+    \end{rentry} 
+    \begin{rentry}{Google Anita Borg Memorial Fellowship}{2015}
+      \vspace{-0.5em}
+    \end{rentry}
+    \begin{rentry}{Bob Bandes Teaching Award, Honorable Mention}{2015}
+      \vspace{-0.5em}
+    \end{rentry} 
+    \begin{rentry}{National Science Foundation Fellowship}{2013}
+      \vspace{-0.5em}
+    \end{rentry}
+    \begin{rentry}{ARCS Foundation Fellowship}{2012}
+       \vspace{-0.5em}
+    \end{rentry}
+    \begin{rentry}{Jeff Dean and Heidi Hopper Endowed Regental Fellowship}{2012}
+       \vspace{-0.5em}
+    \end{rentry}
+    \begin{rentry}{CRA Outstanding Undergraduate Award, Honorable
+      Mention}{2008}
+    \vspace{-0.5em}
+    \end{rentry}
+    \begin{rentry}{UW CSE Industrial Affiliates Madrona Prize Runner-Up}{2015}
+     \vspace{-0.5em}
+    \end{rentry} 
+    \begin{rentry}{UW CSE Industrial Affiliates Madrona Prize}{2014}
+      \end{rentry}
+  \end{rsection}
+
+      \begin{rsection}{Service}
+    \begin{rentry}{ASPLOS, Vice Program Chair}{2027}
+      \vspace{-0.5em}
+    \end{rentry}
+    \begin{rentry}{HTPS, Program Committee}{2026}
+      \vspace{-0.5em}
+    \end{rentry}
     \begin{rentry}{APSys, Program Chair}{2024}
-      \vspace{-0.7em}
+      \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{NSDI, Program Chair}{2024}
-      \vspace{-0.7em}
+      \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{SOSP, DEI Chair}{2023}
-      \vspace{-0.7em}
+      \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{SIGOPS Dissertation Award, Committee Chair}{2022}
-      \vspace{-0.7em}
+      \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{VEE, Program Chair}{2021}
-      \vspace{-0.7em}
+      \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{OSDI, Program Committee}{2021}
-      \vspace{-0.7em}
+      \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{SOSP, Program Committee}{2021}
-      \vspace{-0.7em}
+      \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{EuroDW, Program Chair}{2021}
-      \vspace{-0.7em}
+      \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{NSDI, Program Committee}{2021}
-      \vspace{-0.7em}
+      \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{OSDI, Program Committee}{2020}
-      \vspace{-0.7em}
+      \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{EuroSys, Program Committee}{2020}
-       \vspace{-0.7em}
+       \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{EuroDW, Program Committee}{2020}
-       \vspace{-0.7em}
+       \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{APSys, Program Committee}{2020}
-       \vspace{-0.7em}
+       \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{SOSP, Program Committee}{2019}
-       \vspace{-0.7em}
+       \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{NSDI, Program Committee}{2019}
-       \vspace{-0.7em}
+       \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{ASPLOS, Program Committee}{2019}
-       \vspace{-0.7em}
+       \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{OSDI, Program Committee}{2018}
-       \vspace{-0.7em}
+       \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{USENIX ATC, Program Committee}{2018}
-       \vspace{-0.7em}
+       \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{VEE, Program Committee}{2018}
-       \vspace{-0.7em}
+       \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{ASPLOS, External Review Committee}{2017}
-       \vspace{-0.7em}
+       \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{OSDI, External Review Committee}{2016}
-       \vspace{-0.7em}
+       \vspace{-0.5em}
     \end{rentry}
     \begin{rentry}{HotCloud, Program Committee}{2016}
-       \vspace{-0.7em}
+       \vspace{-0.5em}
     \end{rentry}
     %% \begin{rentry}{UW HotPoCSci, Founder}{2015}
-    %%    \vspace{-0.7em}
+    %%    \vspace{-0.5em}
     %% \end{rentry}
     %% \begin{rentry}{UW PoCSci, PC Chair}{2015-2016}
-    %%    \vspace{-0.7em}
+    %%    \vspace{-0.5em}
     %% \end{rentry}
     %% \begin{rentry}{UW CSE Annual Women's Research Day, Founder}{2015}
-    %%    \vspace{-0.7em}
+    %%    \vspace{-0.5em}
     %%\end{rentry}
   \end{rsection}
 %   \begin{rsection}{Teaching}
 %     \begin{rentry}{Distributed Systems (UW CSE 452)}{Seattle, WA}
 %       \rline{Teaching Assistant}{Winter 2016}   
 %       \rline{Teaching Assistant}{Winter 2015}   
-%       \vspace{-0.7em}   
+%       \vspace{-0.5em}   
 %     \end{rentry}
 %     \begin{rentry}{Introduction to Operating Systems (UW CSE
 %         451)}{Seattle, WA}
@@ -549,13 +436,13 @@
 %       \rline{Tutor}{Spring 2014}
 %       \rline{Guest Lecturer}{Fall 2013}
 %       \rline{Tutor}{Spring 2013}
-%       \vspace{-0.7em}
+%       \vspace{-0.5em}
 %     \end{rentry}
 %     \begin{rentry}{The Hardware/Software Interface (UW CSE
 %         351)}{Seattle, WA}
 %       \rline{Tutor, UW Department of CSE}{Winter 2014}
 %       \rline{Tutor, UW Department of CSE}{Winter 2013}
-%       \vspace{-0.7em}
+%       \vspace{-0.5em}
 %     \end{rentry}
 %     \begin{rentry}{Operating Systems Engineering (MIT
 %         6.828)}{Cambridge, MA}
@@ -564,7 +451,7 @@
 %       % exokernel-style OS. Held weekly office hours to help students
 %       % with labs and OS fundamentals like virtual memory management,
 %       % interrupt handlers and process management.
-%       \vspace{-0.7em}
+%       \vspace{-0.5em}
 %     \end{rentry}
 %     \begin{rentry}{Intro. to Digital Systems Lab (MIT
 %         6.111)}{Cambridge, MA}
@@ -574,14 +461,14 @@
 %       % final projects such as 3D object tracking. Received student
 %       % evaluation of 6.3/7.0, one of the highest ratings in the last 5
 %       % years.
-%       \vspace{-0.7em}
+%       \vspace{-0.5em}
 %     \end{rentry}
 %     \begin{rentry}{Computation Structures (MIT 6.004)}{Cambridge, MA}
 %       \rline{Lab Assistant}{Spring 2007}
 % % Held office
 % %       hours to help students design and build a processor and small OS
 % %       kernel in simulation.
-%       \vspace{-0.7em}
+%       \vspace{-0.5em}
 %     \end{rentry}
 %     \begin{rentry}{Intro. to Computer Science and
 %         Programming (MIT 6.00)}{Cambridge, MA}
@@ -595,26 +482,24 @@
 
 
     \begin{rsection}{Patents}
-    US Patent App. 12/559,484.
+    \begin{rpublist}
+    \item US Patent App. 12/559,484.
     \textit{Saving and Restoring State Information for Virtualized
       Computer Systems.} 
-    \textbf{I. Zhang}, K. C. Barr, G. Venkitachalam, I. Ahmad, A. Garthwaite, J. Pool.\\\vspace{-0.7em}
+    \textbf{I. Zhang}, K. C. Barr, G. Venkitachalam, I. Ahmad, A. Garthwaite, J. Pool.
 
-    US Patent App. 13/710,185. 
+    \item US Patent App. 13/710,185. 
     \textit{Method for Saving Virtual Machine State from a Checkpoint
     File.}  A. Garthwaite, Y. Baskakov, \textbf{I. Zhang}, K. Christopher,
-    J. Pool.\\\vspace{-0.7em}
+    J. Pool.
 
-    US Patent App. 13/710,215. \textit{Method for Restoring Virtual Machine State from a Checkpoint
+    \item US Patent App. 13/710,215. \textit{Method for Restoring Virtual Machine State from a Checkpoint
     File.} A. Garthwaite, Y. Baskakov, \textbf{I. Zhang}, K. Christopher,
-    J. Pool.\\\vspace{-0.7em}
-    
-    US Patent App. 13/935,382. \textit{Identification of Page Sharing Opportunities within Large Pages.} Y. Baskakov, A. Garthwaite, R. Venkatasubramanian, \textbf{I. Zhang}, S. Kim, N. Bhatia, K. Tati\\
+    J. Pool.
+
+    \item US Patent App. 13/935,382. \textit{Identification of Page Sharing Opportunities within Large Pages.} Y. Baskakov, A. Garthwaite, R. Venkatasubramanian, \textbf{I. Zhang}, S. Kim, N. Bhatia, K. Tati
+  \end{rpublist}
   \end{rsection}
-
-\end{rtable}
-
-\begin{rtable}
 
   \begin{rsection}{Work\\Experience}
     \begin{rentry}{Microsoft Research}{Redmond, WA}
@@ -635,7 +520,7 @@
       \vspace{-.5em}
     \end{rentry}
     \begin{rentry}{Quickware Engineering and Design}{Waltham, MA}
-      \rline{Engineering Intern}{Jun - Aug 2007} 
+      \rline{FPGA Engineering Intern}{Jun - Aug 2007} 
       \vspace{-.5em}
     \end{rentry}
     \begin{rentry}{Cummins, Inc.}{Columbus, IN}
@@ -682,5 +567,4 @@
   %   Department of Computer Science \& Engineering, University of Washington\\
   %   \texttt{lazowska@cs.washington.edu}\\
   % \end{rsection}
-\end{rtable}
 \end{document}
