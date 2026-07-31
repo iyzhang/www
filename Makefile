@@ -3,17 +3,18 @@ BIBTEX=bibtex
 JEKYLL=jekyll
 
 # targets that aren't filenames
-.PHONY: all clean deploy
+.PHONY: all clean deploy cv
 
-all: cv _site/index.html
+all: _site/index.html
 
 BUILDARGS :=
 
-_site/index.html: 
+_site/index.html: cv
 	$(JEKYLL) build
 
 cv: cv/cv.tex
 	$(MAKE) -C cv
+	cp cv/cv.pdf irene-zhang-cv.pdf
 
 clean:
 	$(RM) -r _site
@@ -21,5 +22,5 @@ clean:
 
 HOST := irene@geoduck.ambulatoryclam.net
 
-deploy: clean all
+deploy: clean _site/index.html
 	rsync --compress --recursive --checksum --itemize-changes --delete -e ssh _site/ $(HOST):schemeprincess

@@ -7,6 +7,17 @@
   <title>{{ site.title }} | {{ page.title }}</title>
 
   <link href="{{ site.baseurl }}/css/milo.css" rel="stylesheet">
+  <style>
+    .card-body a:not(.btn) {
+      text-decoration: underline;
+      text-underline-offset: 0.12em;
+    }
+
+    .card-body a:not(.btn):hover,
+    .card-body a:not(.btn):focus {
+      text-decoration-thickness: 2px;
+    }
+  </style>
 
    <!-- Matomo -->
     <script type="text/javascript">

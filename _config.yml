@@ -35,6 +35,7 @@ main_toc:
     url: "students/"
   - title: Service
     url: "service/"
+  - title: CV
+    url: "irene-zhang-cv.pdf"
   - title: Blog
     url: "blog/"
-

@@ -6,11 +6,11 @@ permalink: /students/
 
 I am currently working with some fantastic PhD students:
 
-* [Inho Choi](https://ihchoi12.github.io) (NUS)
 * [Priyal Suneja](https://priy.al) (UW)
 
 I've also worked with many great PhD students in the past:
 
+* [Inho Choi](https://ihchoi12.github.io) (NUS -> NUS postdoc)
 * [Angie Montemayor](angelamontemayor.github.io) (UW -> Baseten)
 * [Katie Lim](https://hellokayt.github.io) (UW -> Oxide)
 * [Josh Fried](https://joshfried.io) (MIT -> UPenn)
