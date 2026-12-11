@@ -79,3 +79,51 @@ code{
 .vg                { color: #f8f8f2 }                            /* Name.Variable.Global        */
 .vi                { color: #f8f8f2 }                            /* Name.Variable.Instance      */
 .il                { color: #ae81ff }                            /* Literal.Number.Integer.Long */
+
+.card-body blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  color: #3f4954;
+  background-color: #f2f2f2;
+  border-left: 0.3rem solid #000;
+  border-radius: 0.2rem;
+}
+
+.card-body blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+table {
+  width: 100%;
+  margin: 1.5rem 0;
+  border-top: 2px solid #000;
+  border-bottom: 2px solid #000;
+  border-collapse: collapse;
+}
+
+table th,
+table td {
+  padding: 1rem 0.75rem;
+  border: 0;
+}
+
+table thead th {
+  border-bottom: 2px solid #000;
+}
+
+table tbody tr:not(:last-child) > * {
+  border-bottom: 1px solid #d9d9d9;
+}
+
+@media (max-width: 576px) {
+  table {
+    font-size: 0.7rem;
+    line-height: 1.35;
+  }
+
+  table th,
+  table td {
+    padding: 0.65rem 0.35rem;
+    overflow-wrap: anywhere;
+  }
+}

@@ -17,6 +17,21 @@
     .card-body a:not(.btn):focus {
       text-decoration-thickness: 2px;
     }
+
+    /* Cap the overall page width so the sidebar/content layout doesn't
+       stretch too wide on large monitors. */
+    @media (min-width: 1200px) {
+      .container {
+        max-width: 992px;
+      }
+    }
+
+    /* Cap body text at a comfortable reading measure on wider screens. */
+    @media (min-width: 768px) {
+      .card-body {
+        max-width: 70ch;
+      }
+    }
   </style>
 
    <!-- Matomo -->

@@ -29,7 +29,7 @@
             </a>
             {% endif %}
             
-            <div class="card-body">
+            <div class="card-body{% unless page.shortnews %} text-justify{% endunless %}">
 			{{ content }}
             </div>
           </article><!-- /.card -->
